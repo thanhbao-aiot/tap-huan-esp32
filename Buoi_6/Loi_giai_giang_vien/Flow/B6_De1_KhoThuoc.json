@@ -1,0 +1,344 @@
+[
+ {
+  "id": "316b8647fe000001",
+  "type": "tab",
+  "label": "Đề 1 Kho thuốc",
+  "disabled": false,
+  "info": ""
+ },
+ {
+  "id": "316b8647fe000005",
+  "type": "ui-page",
+  "name": "Kho thuốc",
+  "ui": "b20270000000ba01",
+  "path": "/khothuoc",
+  "icon": "home",
+  "layout": "grid",
+  "theme": "b20270000000cc01",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "316b8647fe000006",
+  "type": "ui-group",
+  "name": "Số đo",
+  "page": "316b8647fe000005",
+  "width": "3",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "316b8647fe000007",
+  "type": "ui-group",
+  "name": "Cảnh báo",
+  "page": "316b8647fe000005",
+  "width": "3",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "316b8647fe000008",
+  "type": "ui-gauge",
+  "z": "316b8647fe000001",
+  "x": 620,
+  "y": 80,
+  "wires": [],
+  "name": "Nhiệt độ",
+  "group": "316b8647fe000006",
+  "order": 1,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Nhiệt độ",
+  "units": "°C",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#2f6fde"
+   },
+   {
+    "from": "20",
+    "color": "#1f7a5a"
+   },
+   {
+    "from": "30",
+    "color": "#d64545"
+   }
+  ],
+  "min": "0",
+  "max": "50",
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "316b8647fe000009",
+  "type": "ui-chart",
+  "z": "316b8647fe000001",
+  "x": 620,
+  "y": 120,
+  "wires": [
+   []
+  ],
+  "group": "316b8647fe000006",
+  "name": "Biểu đồ nhiệt độ",
+  "label": "Biểu đồ nhiệt độ",
+  "order": 2,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "HH:mm:ss",
+  "yAxisLabel": "",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "",
+  "ymax": "",
+  "xmin": "",
+  "xmax": "",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 3,
+  "showLegend": false,
+  "removeOlder": "10",
+  "removeOlderUnit": "60",
+  "removeOlderPoints": "",
+  "colors": [
+   "#c8702a",
+   "#2f6fde",
+   "#1f7a5a",
+   "#d64545",
+   "#2ca02c",
+   "#98df8a",
+   "#d62728",
+   "#ff9896",
+   "#9467bd"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 3,
+  "height": 4,
+  "className": "",
+  "interpolation": "linear"
+ },
+ {
+  "id": "316b8647fe00000a",
+  "type": "mqtt in",
+  "z": "316b8647fe000001",
+  "x": 150,
+  "y": 100,
+  "wires": [
+   [
+    "316b8647fe000008",
+    "316b8647fe000009"
+   ]
+  ],
+  "name": "Nhận nhiệt độ",
+  "topic": "tramiot2027/nhomXX/nhietdo",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "316b8647fe00000b",
+  "type": "ui-text",
+  "z": "316b8647fe000001",
+  "x": 620,
+  "y": 180,
+  "wires": [],
+  "group": "316b8647fe000006",
+  "order": 3,
+  "width": 3,
+  "height": 1,
+  "name": "Độ ẩm",
+  "label": "Độ ẩm",
+  "format": "{{msg.payload}} %",
+  "layout": "row-spread",
+  "style": false,
+  "font": "",
+  "fontSize": 16,
+  "color": "#717171",
+  "wrapText": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "316b8647fe00000c",
+  "type": "mqtt in",
+  "z": "316b8647fe000001",
+  "x": 150,
+  "y": 180,
+  "wires": [
+   [
+    "316b8647fe00000b"
+   ]
+  ],
+  "name": "Nhận độ ẩm",
+  "topic": "tramiot2027/nhomXX/doam",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "316b8647fe00000d",
+  "type": "ui-text",
+  "z": "316b8647fe000001",
+  "x": 620,
+  "y": 240,
+  "wires": [],
+  "group": "316b8647fe000007",
+  "order": 4,
+  "width": 3,
+  "height": 1,
+  "name": "Cảnh báo (1 là quá nóng)",
+  "label": "Cảnh báo (1 là quá nóng)",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "font": "",
+  "fontSize": 16,
+  "color": "#717171",
+  "wrapText": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "316b8647fe00000e",
+  "type": "mqtt in",
+  "z": "316b8647fe000001",
+  "x": 150,
+  "y": 240,
+  "wires": [
+   [
+    "316b8647fe00000d"
+   ]
+  ],
+  "name": "Nhận cảnh báo",
+  "topic": "tramiot2027/nhomXX/canhbao",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "316b8647fe00000f",
+  "type": "mqtt out",
+  "z": "316b8647fe000001",
+  "x": 620,
+  "y": 320,
+  "wires": [],
+  "name": "Gửi ngưỡng",
+  "topic": "tramiot2027/nhomXX/lenh",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "b20270000000aa01"
+ },
+ {
+  "id": "316b8647fe000010",
+  "type": "ui-slider",
+  "z": "316b8647fe000001",
+  "x": 150,
+  "y": 320,
+  "wires": [
+   [
+    "316b8647fe00000f"
+   ]
+  ],
+  "group": "316b8647fe000007",
+  "name": "Ngưỡng (°C)",
+  "label": "Ngưỡng (°C)",
+  "tooltip": "",
+  "order": 5,
+  "width": 3,
+  "height": 1,
+  "passthru": false,
+  "outs": "end",
+  "topic": "topic",
+  "topicType": "msg",
+  "thumbLabel": "true",
+  "showTicks": "always",
+  "min": "20",
+  "max": "40",
+  "step": "1",
+  "className": "",
+  "iconPrepend": "",
+  "iconAppend": "",
+  "color": "",
+  "colorTrack": "",
+  "colorThumb": "",
+  "showTextField": false
+ }
+]

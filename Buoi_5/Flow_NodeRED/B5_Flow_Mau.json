@@ -1,0 +1,465 @@
+[
+ {
+  "id": "7472e4ee88000001",
+  "type": "tab",
+  "label": "Trạm của em",
+  "disabled": false,
+  "info": ""
+ },
+ {
+  "id": "b20270000000aa01",
+  "type": "mqtt-broker",
+  "name": "Broker công cộng",
+  "broker": "broker.emqx.io",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": ""
+ },
+ {
+  "id": "b20270000000ba01",
+  "type": "ui-base",
+  "name": "Dashboard",
+  "path": "/dashboard",
+  "appIcon": "",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "headerContent": "page",
+  "navigationStyle": "default",
+  "titleBarStyle": "default",
+  "showReconnectNotification": true,
+  "notificationDisplayTime": 1,
+  "showDisconnectNotification": true,
+  "allowInstall": true
+ },
+ {
+  "id": "b20270000000cc01",
+  "type": "ui-theme",
+  "name": "Giao diện sáng",
+  "colors": {
+   "surface": "#0f3d2e",
+   "primary": "#1f7a5a",
+   "bgPage": "#eef5f1",
+   "groupBg": "#ffffff",
+   "groupOutline": "#d5deda"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "8px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "7472e4ee88000005",
+  "type": "ui-page",
+  "name": "Trạm của em",
+  "ui": "b20270000000ba01",
+  "path": "/tram",
+  "icon": "home",
+  "layout": "grid",
+  "theme": "b20270000000cc01",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "7472e4ee88000006",
+  "type": "ui-group",
+  "name": "Nhiệt độ",
+  "page": "7472e4ee88000005",
+  "width": "3",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "7472e4ee88000007",
+  "type": "ui-group",
+  "name": "Độ ẩm",
+  "page": "7472e4ee88000005",
+  "width": "3",
+  "height": "1",
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "7472e4ee88000008",
+  "type": "ui-group",
+  "name": "Đèn",
+  "page": "7472e4ee88000005",
+  "width": "3",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "7472e4ee88000009",
+  "type": "ui-gauge",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 80,
+  "wires": [],
+  "name": "Nhiệt độ",
+  "group": "7472e4ee88000006",
+  "order": 1,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Nhiệt độ",
+  "units": "°C",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#2f6fde"
+   },
+   {
+    "from": "20",
+    "color": "#1f7a5a"
+   },
+   {
+    "from": "30",
+    "color": "#d64545"
+   }
+  ],
+  "min": "0",
+  "max": "50",
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "7472e4ee8800000a",
+  "type": "ui-chart",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 120,
+  "wires": [
+   []
+  ],
+  "group": "7472e4ee88000006",
+  "name": "Biểu đồ nhiệt độ",
+  "label": "Biểu đồ nhiệt độ",
+  "order": 2,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "HH:mm:ss",
+  "yAxisLabel": "",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "",
+  "ymax": "",
+  "xmin": "",
+  "xmax": "",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 3,
+  "showLegend": false,
+  "removeOlder": "10",
+  "removeOlderUnit": "60",
+  "removeOlderPoints": "",
+  "colors": [
+   "#c8702a",
+   "#2f6fde",
+   "#1f7a5a",
+   "#d64545",
+   "#2ca02c",
+   "#98df8a",
+   "#d62728",
+   "#ff9896",
+   "#9467bd"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 3,
+  "height": 4,
+  "className": "",
+  "interpolation": "linear"
+ },
+ {
+  "id": "7472e4ee8800000b",
+  "type": "debug",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 160,
+  "wires": [],
+  "name": "Xem nhiệt độ",
+  "active": true,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "statusVal": "",
+  "statusType": "auto"
+ },
+ {
+  "id": "7472e4ee8800000c",
+  "type": "ui-gauge",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 240,
+  "wires": [],
+  "name": "Độ ẩm",
+  "group": "7472e4ee88000007",
+  "order": 3,
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Độ ẩm",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "20",
+    "color": "#c8702a"
+   },
+   {
+    "from": "40",
+    "color": "#1f7a5a"
+   },
+   {
+    "from": "80",
+    "color": "#2f6fde"
+   }
+  ],
+  "min": "20",
+  "max": "90",
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "7472e4ee8800000d",
+  "type": "mqtt in",
+  "z": "7472e4ee88000001",
+  "x": 150,
+  "y": 120,
+  "wires": [
+   [
+    "7472e4ee88000009",
+    "7472e4ee8800000a",
+    "7472e4ee8800000b"
+   ]
+  ],
+  "name": "Nhận nhiệt độ",
+  "topic": "tramiot2027/XX/nhietdo",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "7472e4ee8800000e",
+  "type": "mqtt in",
+  "z": "7472e4ee88000001",
+  "x": 150,
+  "y": 240,
+  "wires": [
+   [
+    "7472e4ee8800000c"
+   ]
+  ],
+  "name": "Nhận độ ẩm",
+  "topic": "tramiot2027/XX/doam",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ },
+ {
+  "id": "7472e4ee8800000f",
+  "type": "mqtt out",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 340,
+  "wires": [],
+  "name": "Gửi lệnh đèn",
+  "topic": "tramiot2027/XX/den/lenh",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "b20270000000aa01"
+ },
+ {
+  "id": "7472e4ee88000010",
+  "type": "ui-switch",
+  "z": "7472e4ee88000001",
+  "x": 150,
+  "y": 340,
+  "wires": [
+   [
+    "7472e4ee8800000f"
+   ]
+  ],
+  "name": "Đèn LED đỏ",
+  "label": "Đèn LED đỏ",
+  "group": "7472e4ee88000008",
+  "order": 4,
+  "width": 3,
+  "height": 1,
+  "passthru": false,
+  "decouple": false,
+  "topic": "topic",
+  "topicType": "msg",
+  "style": "",
+  "className": "",
+  "layout": "row-spread",
+  "clickableArea": "switch",
+  "onvalue": "1",
+  "onvalueType": "str",
+  "onicon": "",
+  "oncolor": "",
+  "offvalue": "0",
+  "offvalueType": "str",
+  "officon": "",
+  "offcolor": ""
+ },
+ {
+  "id": "7472e4ee88000011",
+  "type": "ui-text",
+  "z": "7472e4ee88000001",
+  "x": 620,
+  "y": 420,
+  "wires": [],
+  "group": "7472e4ee88000008",
+  "order": 5,
+  "width": 3,
+  "height": 1,
+  "name": "Trạng thái đèn",
+  "label": "Trạng thái đèn",
+  "format": "{{msg.payload}}",
+  "layout": "row-spread",
+  "style": false,
+  "font": "",
+  "fontSize": 16,
+  "color": "#717171",
+  "wrapText": false,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg"
+ },
+ {
+  "id": "7472e4ee88000012",
+  "type": "mqtt in",
+  "z": "7472e4ee88000001",
+  "x": 150,
+  "y": 420,
+  "wires": [
+   [
+    "7472e4ee88000011"
+   ]
+  ],
+  "name": "Nhận trạng thái",
+  "topic": "tramiot2027/XX/den/trangthai",
+  "qos": "0",
+  "datatype": "auto-detect",
+  "broker": "b20270000000aa01",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0
+ }
+]

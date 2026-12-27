@@ -1,0 +1,34 @@
+﻿MẪU YÊU CẦU AI VIẾT GIAO DIỆN NODE-RED
+Thay XX bằng số của bạn, sửa phần GIAO DIỆN theo ý bạn, rồi chép từ dòng gạch ngang trở xuống gửi cho AI.
+Không đưa mật khẩu WiFi cho AI.
+------------------------------------------------------------
+
+Hãy viết một flow Node-RED ở dạng JSON để tôi nhập bằng chức năng Import.
+
+CÔNG CỤ
+- Dùng Dashboard 2.0 (gói @flowfuse/node-red-dashboard), các node có tên dạng ui-gauge, ui-chart, ui-switch, ui-text, ui-button.
+- Không dùng gói dashboard cũ (ui_gauge, ui_chart...).
+
+CẤU HÌNH ĐÃ CÓ SẴN, DÙNG LẠI ĐÚNG ID, KHÔNG TẠO MỚI
+- mqtt-broker: b20270000000aa01
+- ui-base: b20270000000ba01
+- ui-theme: b20270000000cc01
+
+CẤU TRÚC
+- Tạo một tab mới, một ui-page mới có path là /trangcuatoi, và các ui-group cần thiết.
+- Mỗi node mới có id riêng, gồm 16 ký tự từ 0-9 và a-f.
+- Mỗi widget dùng độ rộng bằng độ rộng của group, để xem được trên điện thoại.
+
+BẢNG TOPIC
+- tramiot2027/XX/nhietdo : board gửi, là số, ví dụ 28.40, đơn vị °C
+- tramiot2027/XX/doam : board gửi, là số, ví dụ 65.00, đơn vị %
+- tramiot2027/XX/den/trangthai : board gửi, là chữ BAT hoặc TAT
+- tramiot2027/XX/den/lenh : Node-RED gửi, chuỗi "1" là bật đèn, chuỗi "0" là tắt đèn
+
+GIAO DIỆN
+- Tên trang: Phòng của tôi
+- Nhiệt độ: đồng hồ từ 0 đến 50 và biểu đồ trong 10 phút gần nhất
+- Độ ẩm: một dòng chữ có đơn vị %
+- Đèn: một công tắc và một dòng trạng thái
+
+Chỉ trả về đoạn JSON, không giải thích.
